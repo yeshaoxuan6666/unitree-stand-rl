@@ -1,28 +1,28 @@
-# Unitree 站立任务
+# Unitree Standing Task
 
-该目录包含一个在 Isaac Lab 中训练 Unitree Go1/A1 等四足机器人稳定站立的最小示例。
+This directory contains a minimal Isaac Lab example for training a Unitree Go1/A1 (and similar quadrupeds) to stand stably.
 
-## 文件结构
+## File Structure
 
-- `config.py`：场景、观测、动作、奖励与终止条件的完整配置。
-- `env.py`：封装 `ManagerBasedRLEnv` 的环境类。
-- `rewards.py`：站立任务专用的奖励项实现。
-- `rsl_rl_cfg.py`：RSL-RL PPO 训练器的默认超参数。
-- `train.py`：入口脚本，创建环境、封装 VecEnv，并运行 PPO 训练。
+- `config.py`: Full configuration of scene, observations, actions, rewards, and termination conditions.
+- `env.py`: Environment class wrapping `ManagerBasedRLEnv`.
+- `rewards.py`: Reward terms specific to the standing task.
+- `rsl_rl_cfg.py`: Default hyperparameters for the RSL-RL PPO trainer.
+- `train.py`: Entry script to build the environment, wrap VecEnv, and run PPO training.
 
-## 运行方式
+## How to Run
 
 ```bash
 cd C:\isaac-sim\isaac-sim-standalone-5.0.0-windows-x86_64
 .\python.bat -m unitree_stand_rl.train --num_envs 1024 --experiment_name unitree_stand
 ```
 
-常用参数：
+Common arguments:
 
-- `--num_envs`：并行环境数量（建议 512~2048）。
-- `--max_iterations`：训练迭代次数。
-- `--logdir`：日志与 checkpoint 输出目录。
-- `--seed`：复现实验的随机种子。
+- `--num_envs`: Number of parallel environments (recommended 512–2048).
+- `--max_iterations`: Total training iterations.
+- `--logdir`: Directory for logs and checkpoints.
+- `--seed`: Random seed for reproducibility.
 
-训练过程中会按照 `save_interval` 周期自动保存模型，TensorBoard 日志位于指定的 `logdir`。
+Models are saved periodically according to `save_interval`, and TensorBoard logs are written to the specified `logdir`.
 
